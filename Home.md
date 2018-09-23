@@ -4,7 +4,7 @@ A PHP libray to send push notification with [Firebase Cloud Messaging](https://f
 
 ## Warning
 
-Version `2.x` of this library is a full rewrite to be compliant with FCM API v1. If you use the legacy API, then you should use version `1.x`
+Version `2.x` of this library is a full rewrite to be compliant with [HTTP v1 API](https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages). If you are on Legacy HTTP API, then you should consider using version `1.x`
 
 ## Installation
 
