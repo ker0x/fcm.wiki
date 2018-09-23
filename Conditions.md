@@ -9,8 +9,14 @@ use Kerox\Fcm\Model\Message\Condition;
 $condition = new Condition();
 ```
 
-AND condition
--------------
+* [And](https://github.com/ker0x/fcm/wiki/Conditions#and)
+* [Or](https://github.com/ker0x/fcm/wiki/Conditions#or)
+* [Not](https://github.com/ker0x/fcm/wiki/Conditions#not)
+* [Simple subcondition](https://github.com/ker0x/fcm/wiki/Conditions#simple-subcondition)
+* [Advanced subcondition](https://github.com/ker0x/fcm/wiki/Conditions#advanced-subcondition)
+
+And
+---
 
 ```php
 $condition->and('TopicA', 'TopicB');
@@ -19,8 +25,8 @@ $condition->and('TopicA', 'TopicB');
 Result: `'TopicA' in topics && 'TopicB' in topics`
 
 
-OR condition
-------------
+Or
+--
 
 ```php
 $condition->and('TopicA', 'TopicB');
@@ -28,8 +34,8 @@ $condition->and('TopicA', 'TopicB');
 
 Result: `'TopicA' in topics || 'TopicB' in topics`
 
-NOT condition
--------------
+Not
+---
 
 ```php
 $condition->not('TopicA');
