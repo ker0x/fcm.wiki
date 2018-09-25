@@ -40,7 +40,7 @@ $message->setToken('1');
 $response = $fcm->send()->message($message);
 ```
 
-Then, create an instance of Fcm by passing your Oauth token and project ID as parameters
+Then, create an instance of Fcm by passing your Oauth token and project ID as parameters and send the message
 
 ```php
 $fcm = new Fcm($oauthToken, $projectId);
