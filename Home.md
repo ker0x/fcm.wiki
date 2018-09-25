@@ -35,9 +35,6 @@ $message->setData([
     'data-3' => 'true'
 ]);
 $message->setToken('1');
-
-// Send the message and get the response
-$response = $fcm->send()->message($message);
 ```
 
 Then, create an instance of Fcm by passing your Oauth token and project ID as parameters and send the message
