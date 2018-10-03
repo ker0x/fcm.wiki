@@ -29,7 +29,7 @@ Or
 --
 
 ```php
-$condition->and('TopicA', 'TopicB');
+$condition->or('TopicA', 'TopicB');
 ```
 
 Result: `'TopicA' in topics || 'TopicB' in topics`
