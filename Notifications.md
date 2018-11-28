@@ -44,8 +44,8 @@ $android->setCollapseKey('collapse_key')
 
 ```php
 use Kerox\Fcm\Model\Message\Apns;
-use Kerox\Fcm\Model\Message\Apns\ApnsNotification;
-use Kerox\Fcm\Model\Message\Apns\ApnsNotification\Alert;
+use Kerox\Fcm\Model\Message\ Notification\ApnsNotification;
+use Kerox\Fcm\Model\Message\ Notification\ApnsNotification\Alert;
 
 $apns = new Apns();
 $apns->setHeaders([
@@ -78,7 +78,7 @@ $apns->setHeaders([
 
 ```php
 use Kerox\Fcm\Model\Message\Webpush;
-use Kerox\Fcm\Model\Message\Apns\WebpushNotification;
+use Kerox\Fcm\Model\Message\ Notification\WebpushNotification;
 
 $webpush = new Webpush();
 $webpush->setHeaders([
