@@ -48,7 +48,7 @@ Simple subcondition
 
 ```php
 $condition->and('TopicA', function () {
-    return (new Condition)->or('TopicB', 'TopicC');
+    return (new Condition())->or('TopicB', 'TopicC');
 });
 ```
 
@@ -59,7 +59,7 @@ Advanced subcondition
 
 ```php
 $condition = (new Condition)->and('TopicA', function () {
-    return (new Condition)->or('TopicB', function () {
+    return (new Condition())->or('TopicB', function () {
         return (new Condition())->and('TopicC', 'TopicD', function () {
            return (new Condition())->not('TopicE');
         });
