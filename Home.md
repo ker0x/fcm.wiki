@@ -1,10 +1,13 @@
 # Fcm
 
-A PHP libray to send push notification with [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/)
+A PHP library to send push notification with [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/)
 
 ## Warning
 
-Version `2.x` of this library is a full rewrite to be compliant with [HTTP v1 API](https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages). If you are on Legacy HTTP API, then you should consider using version `1.x`
+Version `3.x` of this library is a full rewrite using [PSR-18 HTTP Client](https://www.php-fig.org/psr/psr-18/) interface, 
+which means that **no** HTTP Client, like [Guzzle](https://github.com/guzzle/guzzle) or [httplug](https://github.com/php-http/httplug), 
+are provided within. If you already have one in your project, the package will **automatically discover it** and use it.
+Otherwise You will need to require one separately.
 
 ## Installation
 
@@ -18,28 +21,32 @@ You will then need to:
 * run `composer install` to get these dependencies added to your vendor directory
 * add the autoloader to your application with this line: `require('vendor/autoload.php');`
 
-## Start
-
-First, you have to create a message
+## Basic usage
 
 ```php
-// Create a notification
-$notification = new Notification('Hello World');
-$notification->setBody('My awesome Hello World!');
+use Kerox\Fcm\Fcm;
+use Kerox\Fcm\Model\Message;
+use Kerox\Fcm\Model\Notification\Notification;
+use Kerox\Fcm\Model\Target;
+
+$fcm = new Fcm('<oauth_token>', '<project_id>');
 
 // Create the message
-$message = new Message($notification);
-$message->setData([
-    'data-1' => 'Lorem ipsum',
-    'data-2' => '1234',
-    'data-3' => 'true'
-]);
-$message->setToken('1');
-```
+$message = new Message(
+    notification: new Notification(
+        title: 'Hello World',
+        body: 'My awesome Hello World!'
+    ),
+    target: new Token('TopicA'),
+    data: [
+        'story_id' => 'story_12345',
+    ],
+)
 
-Then, create an instance of Fcm by passing your Oauth token and project ID as parameters and send the message
-
-```php
-$fcm = new Fcm($oauthToken, $projectId);
+// Send the message and get the response
 $response = $fcm->send()->message($message);
 ```
+
+## Documentation
+
+The documentation is available [here](https://github.com/ker0x/fcm/wiki)
