@@ -58,7 +58,17 @@ Advanced subcondition
 ---------------------
 
 ```php
-$condition = Condition::and('TopicA', fn () => Condition::or('TopicB', fn () => Condition::and('TopicC', 'TopicD', fn () => Condition::not('TopicE'))));
+$condition = Condition::and(
+    'TopicA',
+    fn () => Condition::or(
+        'TopicB',
+        fn () => Condition::and(
+            'TopicC', 
+            'TopicD', 
+            fn () => Condition::not('TopicE')
+        )
+    )
+);
 ```
 
 Result: `'TopicA' in topics && ('TopicB' in topics || ('TopicC' in topics && 'TopicD' in topics && (!('TopicE' in topics))))`
